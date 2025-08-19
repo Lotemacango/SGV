@@ -53,7 +53,7 @@
     <aside class="sidebar">
         <div class="sidebar-header">
             <i class="fas fa-plane-departure"></i>
-            <h2>SGV</h2>
+            <h2>TravelEase</h2>
         </div>
         <nav class="sidebar-menu">
             <ul class="list-unstyled m-0">
