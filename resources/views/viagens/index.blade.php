@@ -19,30 +19,38 @@
 </div>
 
 <div class="card">
-    <div class="table-responsive">
-        <table class="table align-middle">
+    <div class="table-responsive table-responsive-md">
+        <table class="table table-striped table-hover align-middle mb-0">
             <thead>
-                <tr>
-                    <th>Cliente</th>
+                <tr class="table-light">
+                    <th style="min-width: 220px;">Cliente</th>
                     <th>Origem</th>
                     <th>Destino</th>
-                    <th>Partida</th>
+                    <th style="min-width: 150px;">Partida</th>
                     <th>Status</th>
-                    <th>Preço</th>
-                    <th class="text-end"></th>
+                    <th class="text-end" style="min-width: 120px;">Preço</th>
+                    <th class="text-end" style="width: 120px;">Ações</th>
                 </tr>
             </thead>
             <tbody>
             @forelse ($viagens as $viagem)
                 <tr>
-                    <td>{{ $viagem->cliente?->nome ?? '-' }}</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="avatar-sm">{{ strtoupper(mb_substr($viagem->cliente?->nome ?? '?', 0, 1)) }}</div>
+                            <div class="d-flex flex-column">
+                                <span class="fw-semibold">{{ $viagem->cliente?->nome ?? '-' }}</span>
+                                <small class="text-muted">#{{ $viagem->id }}</small>
+                            </div>
+                        </div>
+                    </td>
                     <td>{{ $viagem->origem }}</td>
                     <td>{{ $viagem->destino }}</td>
                     <td>{{ $viagem->data_partida->format('d/m/Y H:i') }}</td>
                     <td><span class="badge bg-{{ $viagem->statusBadgeClass() }}">{{ ucfirst($viagem->status) }}</span></td>
-                    <td>{{ $viagem->preco ? 'Kz '.number_format($viagem->preco, 2, ',', '.') : '-' }}</td>
+                    <td class="text-end">{{ $viagem->preco ? 'Kz '.number_format($viagem->preco, 2, ',', '.') : '-' }}</td>
                     <td class="text-end">
-                        <a href="{{ route('viagens.show', $viagem) }}" class="btn btn-outline-secondary btn-sm">Abrir</a>
+                        <a href="{{ route('viagens.show', $viagem) }}" class="btn btn-sm btn-outline-secondary"><i class="fa fa-eye me-1"></i> Abrir</a>
                     </td>
                 </tr>
             @empty
@@ -157,6 +165,13 @@
       </div>
     </div>
   </div>
+@endpush
+
+@push('styles')
+<style>
+.avatar-sm{width:32px;height:32px;border-radius:50%;background:#e2e8f0;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem}
+thead th{position:sticky;top:0;z-index:1}
+</style>
 @endpush
 
 

@@ -122,7 +122,7 @@ class ViagemController extends Controller
             if (!is_dir($tempDir)) {
                 @mkdir($tempDir, 0777, true);
             }
-
+  
             $mpdf = new \Mpdf\Mpdf(['tempDir' => $tempDir]);
             $mpdf->WriteHTML($html);
             $filename = 'relatorio-viagens-' . str($cliente->nome)->slug() . '.pdf';

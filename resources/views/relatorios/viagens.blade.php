@@ -20,6 +20,12 @@
     </style>
 </head>
 <body>
+    @if (!request('pdf'))
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div class="small muted">Relatório gerado em {{ now()->format('d/m/Y H:i') }}</div>
+        <a href="{{ request()->fullUrlWithQuery(['pdf' => 1]) }}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;">Baixar PDF</a>
+    </div>
+    @endif
     <h1>{{ $title }}</h1>
     <div class="small muted">
         @if ($de) <span>De: {{ \Illuminate\Support\Carbon::parse($de)->format('d/m/Y') }}</span> @endif

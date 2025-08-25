@@ -44,14 +44,28 @@ class DashboardController extends Controller
             $monthlyByStatus[$status] = $series;
         }
 
+        $totalYear = array_sum($monthlyTotals);
+        $todayCount = Viagem::whereDate('data_partida', now()->toDateString())->count();
+        $pendingCount = Viagem::whereYear('data_partida', $year)->where('status', 'agendado')->count();
+        $approvedCount = Viagem::whereYear('data_partida', $year)->where('status', 'concluido')->count();
+        $rejectedCount = Viagem::whereYear('data_partida', $year)->where('status', 'cancelado')->count();
+        $approvalRate = $totalYear > 0 ? round(($approvedCount / $totalYear) * 100) : 0;
+
         return view('dashboard', [
             'labels' => $labels,
             'monthlyTotals' => $monthlyTotals,
             'monthlyByStatus' => $monthlyByStatus,
             'statuses' => $statuses,
             'year' => $year,
+            'totalYear' => $totalYear,
+            'todayCount' => $todayCount,
+            'pendingCount' => $pendingCount,
+            'approvedCount' => $approvedCount,
+            'rejectedCount' => $rejectedCount,
+            'approvalRate' => $approvalRate,
         ]);
     }
 }
+
 
 

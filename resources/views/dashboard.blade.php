@@ -14,11 +14,46 @@
  </div>
 
 <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+        <div class="card kpi kpi-primary">
+            <div class="card-body">
+                <div class="kpi-label">Hoje</div>
+                <div class="kpi-value">{{ $todayCount }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi kpi-warning">
+            <div class="card-body">
+                <div class="kpi-label">Pendentes</div>
+                <div class="kpi-value">{{ $pendingCount }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi kpi-success">
+            <div class="card-body">
+                <div class="kpi-label">Aprovados</div>
+                <div class="kpi-value">{{ $approvedCount }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi kpi-danger">
+            <div class="card-body">
+                <div class="kpi-label">Cancelados</div>
+                <div class="kpi-value">{{ $rejectedCount }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
     <div class="col-12 col-xl-8">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="card-title">Viagens por Mês ({{ $year }})</span>
-                <div class="text-secondary small">Total anual: {{ array_sum($monthlyTotals) }}</div>
+                <div class="text-secondary small">Total anual: {{ $totalYear }}</div>
             </div>
             <div class="card-body">
                 <canvas id="chartMonthly" height="120"></canvas>
@@ -121,6 +156,19 @@ new Chart(ctx2, {
     }
 });
 </script>
+@endpush
+
+@push('styles')
+<style>
+.kpi{border:0}
+.kpi .card-body{padding:18px 16px}
+.kpi .kpi-label{font-size:.85rem;color:#64748b;font-weight:600;margin-bottom:4px}
+.kpi .kpi-value{font-size:1.8rem;font-weight:800;color:#0f172a}
+.kpi-primary{background:linear-gradient(180deg, rgba(37,99,235,.08), transparent)}
+.kpi-warning{background:linear-gradient(180deg, rgba(245,158,11,.08), transparent)}
+.kpi-success{background:linear-gradient(180deg, rgba(16,185,129,.08), transparent)}
+.kpi-danger{background:linear-gradient(180deg, rgba(239,68,68,.08), transparent)}
+</style>
 @endpush
 @endsection
 
